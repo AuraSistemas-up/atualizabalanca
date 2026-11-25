@@ -1,0 +1,1 @@
+ D:\\OneDrive\\PROJETOS\\atualizabalanca\\.dart_tool\\flutter_build\\7bbd1db6796deff133952dd2131cfbb8\\native_assets.json: 

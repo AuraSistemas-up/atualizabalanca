@@ -1,0 +1,10 @@
+^D:\ONEDRIVE\PROJETOS\ATUALIZABALANCA\BUILD\WINDOWS\X64\CMAKEFILES\E3B8A6B8A457CC7C74AD200E9667C591\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SD:/OneDrive/PROJETOS/atualizabalanca/windows -BD:/OneDrive/PROJETOS/atualizabalanca/build/windows/x64 --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/OneDrive/PROJETOS/atualizabalanca/build/windows/x64/atualiza_balanca.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
