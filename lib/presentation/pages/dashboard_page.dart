@@ -383,59 +383,6 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
         ],
       ),
-      bottomNavigationBar: Container(
-        height: 36,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          border: Border(top: BorderSide(color: Color(0xFFE2E8F0))),
-        ),
-        child: Row(
-          children: [
-            const Text(
-              'Versão v${GitHubUpdaterService.currentVersion}',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.black54),
-            ),
-            const SizedBox(width: 12),
-            if (_verificandoUpdate)
-              const Text(
-                'Verificando atualizações no GitHub...',
-                style: TextStyle(fontSize: 12, color: Colors.black45),
-              )
-            else if (_updateResult?.hasUpdate == true)
-              TextButton.icon(
-                style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  minimumSize: Size.zero,
-                ),
-                onPressed: () {
-                  final url = _updateResult?.downloadUrl ?? _updateResult?.releaseUrl;
-                  if (url != null) _updater.openReleasePage(url);
-                },
-                icon: const Icon(Icons.system_update_alt_rounded, size: 15, color: Colors.indigo),
-                label: Text(
-                  'Nova versão v${_updateResult!.latestVersion} disponível! Clique para atualizar',
-                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-                ),
-              )
-            else
-              const Text(
-                '• Sistema atualizado',
-                style: TextStyle(fontSize: 12, color: Colors.teal),
-              ),
-            const Spacer(),
-            TextButton.icon(
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                minimumSize: Size.zero,
-              ),
-              onPressed: _verificandoUpdate ? null : _verificarAtualizacoes,
-              icon: const Icon(Icons.refresh_rounded, size: 15),
-              label: const Text('Verificar atualizações', style: TextStyle(fontSize: 12)),
-            ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -499,59 +446,6 @@ class _DashboardPageState extends State<DashboardPage> {
             },
           ),
         ],
-      ),
-      bottomNavigationBar: Container(
-        height: 36,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          border: Border(top: BorderSide(color: Color(0xFFE2E8F0))),
-        ),
-        child: Row(
-          children: [
-            const Text(
-              'Versão v${GitHubUpdaterService.currentVersion}',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.black54),
-            ),
-            const SizedBox(width: 12),
-            if (_verificandoUpdate)
-              const Text(
-                'Verificando atualizações no GitHub...',
-                style: TextStyle(fontSize: 12, color: Colors.black45),
-              )
-            else if (_updateResult?.hasUpdate == true)
-              TextButton.icon(
-                style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  minimumSize: Size.zero,
-                ),
-                onPressed: () {
-                  final url = _updateResult?.downloadUrl ?? _updateResult?.releaseUrl;
-                  if (url != null) _updater.openReleasePage(url);
-                },
-                icon: const Icon(Icons.system_update_alt_rounded, size: 15, color: Colors.indigo),
-                label: Text(
-                  'Nova versão v${_updateResult!.latestVersion} disponível! Clique para atualizar',
-                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-                ),
-              )
-            else
-              const Text(
-                '• Sistema atualizado',
-                style: TextStyle(fontSize: 12, color: Colors.teal),
-              ),
-            const Spacer(),
-            TextButton.icon(
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                minimumSize: Size.zero,
-              ),
-              onPressed: _verificandoUpdate ? null : _verificarAtualizacoes,
-              icon: const Icon(Icons.refresh_rounded, size: 15),
-              label: const Text('Verificar atualizações', style: TextStyle(fontSize: 12)),
-            ),
-          ],
-        ),
       ),
     );
   }
