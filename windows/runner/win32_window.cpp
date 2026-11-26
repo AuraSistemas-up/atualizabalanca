@@ -2,8 +2,27 @@
 
 #include <dwmapi.h>
 #include <flutter_windows.h>
+#include <shellapi.h>
 
 #include "resource.h"
+
+constexpr UINT kTrayIconMessage = WM_USER + 1;
+
+void ManageTrayIcon(HWND hwnd, bool add) {
+  NOTIFYICONDATAW nid = {};
+  nid.cbSize = sizeof(NOTIFYICONDATAW);
+  nid.hWnd = hwnd;
+  nid.uID = 1;
+  if (add) {
+    nid.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
+    nid.uCallbackMessage = kTrayIconMessage;
+    nid.hIcon = LoadIcon(GetModuleHandle(nullptr), MAKEINTRESOURCE(IDI_APP_ICON));
+    wcscpy_s(nid.szTip, L"Aura Carga");
+    Shell_NotifyIconW(NIM_ADD, &nid);
+  } else {
+    Shell_NotifyIconW(NIM_DELETE, &nid);
+  }
+}
 
 namespace {
 
@@ -150,7 +169,7 @@ bool Win32Window::Create(const std::wstring& title,
 }
 
 bool Win32Window::Show() {
-  return ShowWindow(window_handle_, SW_SHOWNORMAL);
+  return ShowWindow(window_handle_, SW_MAXIMIZE);
 }
 
 // static
@@ -179,7 +198,26 @@ Win32Window::MessageHandler(HWND hwnd,
                             WPARAM const wparam,
                             LPARAM const lparam) noexcept {
   switch (message) {
+    case WM_SYSCOMMAND:
+      if ((wparam & 0xFFF0) == SC_MINIMIZE) {
+        ManageTrayIcon(hwnd, true);
+        ShowWindow(hwnd, SW_HIDE);
+        return 0;
+      }
+      break;
+
+    case kTrayIconMessage:
+      if (lparam == WM_LBUTTONUP || lparam == WM_LBUTTONDBLCLK) {
+        ManageTrayIcon(hwnd, false);
+        ShowWindow(hwnd, SW_SHOW);
+        ShowWindow(hwnd, SW_MAXIMIZE);
+        SetForegroundWindow(hwnd);
+        return 0;
+      }
+      break;
+
     case WM_DESTROY:
+      ManageTrayIcon(hwnd, false);
       window_handle_ = nullptr;
       Destroy();
       if (quit_on_close_) {

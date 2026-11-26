@@ -1,0 +1,10 @@
+^D:\ONEDRIVE\PROJETOS\ATUALIZABALANCA\BUILD\WINDOWS\X64\CMAKEFILES\E3B8A6B8A457CC7C74AD200E9667C591\INSTALL_FORCE.RULE
+setlocal
+cd .
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

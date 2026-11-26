@@ -6,6 +6,7 @@ import 'infrastructure/database/firebird_repository.dart';
 import 'infrastructure/services/rest_server.dart';
 import 'infrastructure/services/sync_service.dart';
 import 'presentation/pages/dashboard_page.dart';
+import 'presentation/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,7 +32,7 @@ Future<void> main() async {
   }
 
   runApp(
-    AtualizaBalancaApp(
+    AuraCargaApp(
       config: config,
       configRepo: configRepo,
       dbRepo: dbRepo,
@@ -41,14 +42,14 @@ Future<void> main() async {
   );
 }
 
-class AtualizaBalancaApp extends StatelessWidget {
+class AuraCargaApp extends StatelessWidget {
   final dynamic config;
   final IniConfigRepository configRepo;
   final BalancaDatabaseRepository dbRepo;
   final SyncService syncService;
   final AppLogger logger;
 
-  const AtualizaBalancaApp({
+  const AuraCargaApp({
     super.key,
     required this.config,
     required this.configRepo,
@@ -60,33 +61,9 @@ class AtualizaBalancaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'GoUp Sistemas - AtualizaBalança',
+      title: 'Aura Carga • GoUp Sistemas',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF4F6FA),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: const Color(0xFFF8FAFC),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
-          ),
-        ),
-        cardTheme: CardThemeData(
-          color: Colors.white,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: const BorderSide(color: Color(0xFFE2E8F0)),
-          ),
-        ),
-      ),
+      theme: AppTheme.lightTheme,
       home: DashboardPage(
         config: config,
         configRepo: configRepo,

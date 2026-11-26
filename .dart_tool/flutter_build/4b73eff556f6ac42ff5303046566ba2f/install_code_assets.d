@@ -1,0 +1,1 @@
+ D:\\OneDrive\\PROJETOS\\atualizabalanca\\.dart_tool\\flutter_build\\4b73eff556f6ac42ff5303046566ba2f\\native_assets.json D:\\OneDrive\\PROJETOS\\atualizabalanca\\build\\native_assets\\windows\\cnativeapi.dll:  D:\\OneDrive\\PROJETOS\\atualizabalanca\\.dart_tool\\hooks_runner\\shared\\cnativeapi\\build\\196c15e30a\\cnativeapi.dll
